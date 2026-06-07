@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>EduTech — Plataforma de Aprendizaje Colaborativo</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600;1,400&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/main.css" />
+  <link rel="stylesheet" href="css/auth.css" />
+</head>
+<body class="auth-body">
+
+  <!-- Animated background -->
+  <div class="auth-bg">
+    <div class="blob blob-1"></div>
+    <div class="blob blob-2"></div>
+    <div class="blob blob-3"></div>
+    <div class="grid-overlay"></div>
+  </div>
+
+  <div class="auth-wrapper">
+    <!-- Left: Brand panel -->
+    <div class="auth-brand">
+      <div class="brand-content">
+        <div class="logo-mark">
+          <svg width="48" height="48" viewBox="0 0 48 48" fill="none">
+            <rect width="48" height="48" rx="14" fill="white" fill-opacity="0.15"/>
+            <path d="M12 16h8v4h-4v12h-4V16zm12 0h12v4H28v3h7v4h-7v5h-4V16zm14 0h4v16h-4V16z" fill="white"/>
+          </svg>
+        </div>
+        <h1 class="brand-name">EduTech</h1>
+        <p class="brand-tagline">Plataforma de Aprendizaje Colaborativo</p>
+        <div class="brand-features">
+          <div class="feature-pill">
+            <span class="pill-icon">📚</span>
+            <span>Gestión de actividades</span>
+          </div>
+          <div class="feature-pill">
+            <span class="pill-icon">💬</span>
+            <span>Mensajería directa</span>
+          </div>
+          <div class="feature-pill">
+            <span class="pill-icon">🔔</span>
+            <span>Notificaciones en tiempo real</span>
+          </div>
+          <div class="feature-pill">
+            <span class="pill-icon">📊</span>
+            <span>Seguimiento académico</span>
+          </div>
+        </div>
+      </div>
+      <div class="brand-visual">
+        <div class="floating-card card-a">
+          <div class="fc-header">
+            <span class="fc-dot green"></span>
+            <span class="fc-title">Cálculo diferencial</span>
+          </div>
+          <div class="fc-meta">Entrega: 12 jun · Pendiente</div>
+        </div>
+        <div class="floating-card card-b">
+          <div class="fc-header">
+            <span class="fc-dot blue"></span>
+            <span class="fc-title">Nuevo mensaje de Prof. Martínez</span>
+          </div>
+          <div class="fc-meta">hace 2 min</div>
+        </div>
+        <div class="floating-card card-c">
+          <div class="fc-stat">
+            <span class="stat-num">94%</span>
+            <span class="stat-label">Tareas entregadas</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Right: Auth forms -->
+    <div class="auth-panel">
+      <!-- Login Form -->
+      <div id="loginForm" class="auth-form active">
+        <div class="form-header">
+          <h2>Iniciar sesión</h2>
+          <p>Bienvenido de vuelta a EduTech</p>
+        </div>
+
+        <div class="demo-accounts">
+          <p class="demo-label">Cuentas de prueba:</p>
+          <div class="demo-btns">
+            <button class="demo-btn" onclick="fillDemo('estudiante')">
+              <span>🎓</span> Estudiante
+            </button>
+            <button class="demo-btn" onclick="fillDemo('docente')">
+              <span>👨‍🏫</span> Docente
+            </button>
+            <button class="demo-btn" onclick="fillDemo('admin')">
+              <span>⚙️</span> Admin
+            </button>
+          </div>
+        </div>
+
+        <div class="field-group">
+          <label for="loginEmail">Correo institucional</label>
+          <input type="email" id="loginEmail" placeholder="usuario@ibero.edu.co" autocomplete="email" />
+        </div>
+        <div class="field-group">
+          <label for="loginPass">Contraseña</label>
+          <div class="pass-wrapper">
+            <input type="password" id="loginPass" placeholder="••••••••" autocomplete="current-password" />
+            <button type="button" class="pass-toggle" onclick="togglePass('loginPass', this)">👁</button>
+          </div>
+        </div>
+        <div class="form-row">
+          <label class="checkbox-label">
+            <input type="checkbox" id="rememberMe" />
+            <span class="checkmark"></span>
+            Recordarme
+          </label>
+          <a href="#" class="link-small" onclick="showForgot(); return false;">¿Olvidaste tu contraseña?</a>
+        </div>
+        <button class="btn-primary full" onclick="handleLogin()">
+          <span>Iniciar sesión</span>
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </button>
+        <p class="switch-form">¿No tienes cuenta? <a href="#" onclick="switchForm('register'); return false;">Crear cuenta</a></p>
+        <div id="loginError" class="form-error hidden">Credenciales incorrectas. Intenta de nuevo.</div>
+      </div>
+
+      <!-- Register Form -->
+      <div id="registerForm" class="auth-form">
+        <div class="form-header">
+          <h2>Crear cuenta</h2>
+          <p>Únete a la plataforma EduTech</p>
+        </div>
+        <div class="field-row">
+          <div class="field-group">
+            <label for="regName">Nombre completo</label>
+            <input type="text" id="regName" placeholder="Laura Gómez" />
+          </div>
+          <div class="field-group">
+            <label for="regRole">Rol</label>
+            <select id="regRole">
+              <option value="estudiante">Estudiante</option>
+              <option value="docente">Docente</option>
+            </select>
+          </div>
+        </div>
+        <div class="field-group">
+          <label for="regEmail">Correo institucional</label>
+          <input type="email" id="regEmail" placeholder="usuario@ibero.edu.co" />
+        </div>
+        <div class="field-group">
+          <label for="regPass">Contraseña</label>
+          <div class="pass-wrapper">
+            <input type="password" id="regPass" placeholder="Mínimo 8 caracteres" />
+            <button type="button" class="pass-toggle" onclick="togglePass('regPass', this)">👁</button>
+          </div>
+          <div class="pass-strength" id="passStrength"></div>
+        </div>
+        <div class="field-group">
+          <label for="regPass2">Confirmar contraseña</label>
+          <input type="password" id="regPass2" placeholder="Repite tu contraseña" />
+        </div>
+        <label class="checkbox-label terms">
+          <input type="checkbox" id="termsCheck" />
+          <span class="checkmark"></span>
+          Acepto los <a href="#">términos y condiciones</a>
+        </label>
+        <button class="btn-primary full" onclick="handleRegister()">
+          <span>Registrarse</span>
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </button>
+        <p class="switch-form">¿Ya tienes cuenta? <a href="#" onclick="switchForm('login'); return false;">Iniciar sesión</a></p>
+      </div>
+
+      <!-- Forgot Password -->
+      <div id="forgotForm" class="auth-form">
+        <div class="form-header">
+          <h2>Recuperar contraseña</h2>
+          <p>Te enviaremos un enlace de restablecimiento</p>
+        </div>
+        <div class="field-group">
+          <label for="forgotEmail">Correo institucional</label>
+          <input type="email" id="forgotEmail" placeholder="usuario@ibero.edu.co" />
+        </div>
+        <button class="btn-primary full" onclick="handleForgot()">
+          <span>Enviar enlace</span>
+        </button>
+        <p class="switch-form"><a href="#" onclick="switchForm('login'); return false;">← Volver al inicio de sesión</a></p>
+        <div id="forgotSuccess" class="form-success hidden">¡Enlace enviado! Revisa tu correo.</div>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/auth.js"></script>
+</body>
+</html>

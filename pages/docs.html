@@ -1,0 +1,540 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+  <title>EduTech — Documentación Final</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=DM+Sans:wght@400;500;600&family=DM+Mono&display=swap" rel="stylesheet"/>
+  <style>
+    *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+    :root{
+      --primary:#6366F1;--primary-bg:#EEF2FF;--primary-hover:#4F46E5;
+      --secondary:#06B6D4;--secondary-bg:#ECFEFF;
+      --success:#22C55E;--success-bg:#ECFDF5;
+      --error:#EF4444;--error-bg:#FEF2F2;
+      --warning:#F59E0B;--warning-bg:#FFFBEB;
+      --gray-50:#F8FAFC;--gray-100:#F1F5F9;--gray-200:#E2E8F0;
+      --gray-400:#94A3B8;--gray-500:#64748B;--gray-600:#475569;
+      --gray-700:#334155;--gray-800:#1E293B;--gray-900:#0F172A;
+      --border:#E2E8F0;
+    }
+    body{font-family:'DM Sans',sans-serif;background:var(--gray-50);color:var(--gray-800);line-height:1.7}
+    h1,h2,h3,h4{font-family:'Syne',sans-serif;font-weight:800;line-height:1.2}
+    a{color:var(--primary);text-decoration:none}
+    a:hover{text-decoration:underline}
+
+    /* Layout */
+    .layout{display:grid;grid-template-columns:260px 1fr;min-height:100vh}
+    .toc{position:sticky;top:0;height:100vh;overflow-y:auto;background:var(--gray-900);padding:28px 20px}
+    .toc-logo{display:flex;align-items:center;gap:10px;margin-bottom:28px;padding-bottom:20px;border-bottom:1px solid rgba(255,255,255,.1)}
+    .toc-logo h2{font-size:1rem;color:white}
+    .toc ul{list-style:none}
+    .toc li a{display:block;padding:7px 10px;color:rgba(255,255,255,.6);border-radius:6px;font-size:.85rem;font-weight:500;transition:all .15s}
+    .toc li a:hover,.toc li a.active{background:rgba(99,102,241,.25);color:white;text-decoration:none}
+    .toc-section{margin-bottom:20px}
+    .toc-label{font-size:.68rem;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:rgba(255,255,255,.3);padding:0 10px;margin-bottom:4px}
+
+    /* Main */
+    .main{max-width:860px;padding:48px 40px;margin:0 auto}
+    .page-title{font-size:2.2rem;margin-bottom:8px;color:var(--gray-900)}
+    .page-sub{color:var(--gray-500);font-size:1rem;margin-bottom:40px}
+
+    /* Sections */
+    .doc-section{margin-bottom:56px;scroll-margin-top:32px}
+    .doc-section h2{font-size:1.4rem;color:var(--gray-900);margin-bottom:6px;padding-bottom:10px;border-bottom:2px solid var(--primary-bg)}
+    .doc-section h3{font-size:1rem;font-weight:700;color:var(--gray-700);margin:20px 0 10px}
+    .doc-section p{font-size:.92rem;color:var(--gray-600);margin-bottom:10px}
+    .doc-section ul{padding-left:20px;color:var(--gray-600);font-size:.9rem;display:flex;flex-direction:column;gap:5px}
+
+    /* Cards */
+    .card-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:14px;margin:16px 0}
+    .doc-card{background:white;border:1px solid var(--border);border-radius:12px;padding:16px}
+    .doc-card h4{font-family:'Syne',sans-serif;font-size:.87rem;font-weight:700;margin-bottom:6px;color:var(--gray-800)}
+    .doc-card p{font-size:.78rem;color:var(--gray-500)}
+
+    /* Badges */
+    .badge{display:inline-flex;align-items:center;gap:4px;padding:3px 9px;border-radius:999px;font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.04em}
+    .badge-primary{background:var(--primary-bg);color:var(--primary)}
+    .badge-success{background:var(--success-bg);color:var(--success)}
+    .badge-error{background:var(--error-bg);color:var(--error)}
+    .badge-warning{background:var(--warning-bg);color:var(--warning)}
+    .badge-secondary{background:var(--secondary-bg);color:var(--secondary)}
+    .badge-gray{background:var(--gray-100);color:var(--gray-600)}
+
+    /* Tables */
+    table{width:100%;border-collapse:collapse;font-size:.86rem;margin:14px 0}
+    th{text-align:left;padding:10px 14px;background:var(--gray-50);font-weight:700;font-size:.77rem;text-transform:uppercase;letter-spacing:.04em;color:var(--gray-500);border-bottom:2px solid var(--border)}
+    td{padding:10px 14px;border-bottom:1px solid var(--gray-50);vertical-align:top}
+    tr:hover td{background:var(--gray-50)}
+
+    /* Code */
+    code{font-family:'DM Mono',monospace;font-size:.82rem;background:var(--gray-100);padding:2px 6px;border-radius:4px;color:var(--primary)}
+    pre{background:var(--gray-900);color:#a5f3fc;font-family:'DM Mono',monospace;font-size:.78rem;padding:18px;border-radius:10px;overflow-x:auto;margin:10px 0;line-height:1.8}
+
+    /* Colors */
+    .color-grid{display:flex;flex-wrap:wrap;gap:10px;margin:12px 0}
+    .color-swatch{width:70px;text-align:center}
+    .swatch-box{height:48px;border-radius:8px;margin-bottom:4px;border:1px solid rgba(0,0,0,.08)}
+    .swatch-name{font-size:.67rem;font-weight:700;color:var(--gray-600)}
+    .swatch-hex{font-size:.67rem;color:var(--gray-400);font-family:'DM Mono',monospace}
+
+    /* Sprint board mini */
+    .sprint-col{background:var(--gray-50);border-radius:10px;padding:12px;min-width:160px}
+    .sprint-col h4{font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--gray-500);margin-bottom:8px}
+    .sprint-item{background:white;border:1px solid var(--border);border-radius:6px;padding:8px 10px;font-size:.78rem;color:var(--gray-700);margin-bottom:6px}
+    .sprint-grid{display:flex;gap:12px;overflow-x:auto;padding-bottom:6px}
+
+    /* User story table highlight */
+    .us-row td:first-child{font-weight:700;color:var(--primary)}
+
+    /* Header bar */
+    .topbar-doc{background:var(--gray-900);padding:14px 28px;display:flex;align-items:center;gap:14px;position:sticky;top:0;z-index:50}
+    .topbar-doc h1{font-size:1rem;color:white;font-family:'Syne',sans-serif}
+    .topbar-doc a{padding:7px 14px;background:rgba(99,102,241,.3);color:white;border-radius:8px;font-size:.82rem;font-weight:600}
+    .topbar-doc a:hover{background:var(--primary);text-decoration:none}
+
+    @media(max-width:768px){
+      .layout{grid-template-columns:1fr}
+      .toc{display:none}
+      .main{padding:24px 16px}
+    }
+  </style>
+</head>
+<body>
+
+<div class="topbar-doc">
+  <svg width="28" height="28" viewBox="0 0 48 48" fill="none"><rect width="48" height="48" rx="12" fill="rgba(255,255,255,.12)"/><path d="M12 16h8v4h-4v12h-4V16zm12 0h12v4H28v3h7v4h-7v5h-4V16zm14 0h4v16h-4V16z" fill="white"/></svg>
+  <h1>EduTech — Documentación Final del Proyecto</h1>
+  <div style="margin-left:auto;display:flex;gap:8px">
+    <a href="../index.html">← Login</a>
+    <a href="dashboard.html">Dashboard →</a>
+    <a href="tests.html">🧪 Pruebas</a>
+  </div>
+</div>
+
+<div class="layout">
+  <!-- Table of Contents -->
+  <nav class="toc">
+    <div class="toc-logo">
+      <div style="width:30px;height:30px;background:var(--primary);border-radius:8px;display:flex;align-items:center;justify-content:center;flex-shrink:0">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="white"><path d="M5 7h5v2H7v7H5V7zm7 0h7v2h-4v2h3v2h-3v3h-3V7zm7 0h2v9h-2V7z"/></svg>
+      </div>
+      <h2>EduTech Docs</h2>
+    </div>
+    <div class="toc-section">
+      <div class="toc-label">Proyecto</div>
+      <ul>
+        <li><a href="#intro">Introducción</a></li>
+        <li><a href="#equipo">Equipo</a></li>
+        <li><a href="#mvp">Alcance y MVP</a></li>
+      </ul>
+    </div>
+    <div class="toc-section">
+      <div class="toc-label">Requisitos</div>
+      <ul>
+        <li><a href="#ers">ERS – Especificación</a></li>
+        <li><a href="#historias">Historias de usuario</a></li>
+        <li><a href="#flujos">Flujos del sistema</a></li>
+      </ul>
+    </div>
+    <div class="toc-section">
+      <div class="toc-label">Diseño</div>
+      <ul>
+        <li><a href="#estilos">Guía de estilos</a></li>
+        <li><a href="#uikit">UI Kit</a></li>
+        <li><a href="#wireframes">Wireframes</a></li>
+      </ul>
+    </div>
+    <div class="toc-section">
+      <div class="toc-label">Metodología</div>
+      <ul>
+        <li><a href="#scrum">Scrum & Sprints</a></li>
+        <li><a href="#retrospectiva">Retrospectiva</a></li>
+        <li><a href="#backlog">Backlog</a></li>
+      </ul>
+    </div>
+    <div class="toc-section">
+      <div class="toc-label">Pruebas</div>
+      <ul>
+        <li><a href="#usabilidad">Usabilidad</a></li>
+        <li><a href="#mejoras">Mejoras implementadas</a></li>
+        <li><a href="#despliegue">Despliegue</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- Main content -->
+  <main class="main">
+    <h1 class="page-title">Documentación Final consolidada</h1>
+    <p class="page-sub">EduTech — Plataforma de Aprendizaje Colaborativo · Análisis y Diseño · Sexto Semestre · 2026</p>
+
+    <!-- ===== INTRO ===== -->
+    <section class="doc-section" id="intro">
+      <h2>1. Introducción al proyecto</h2>
+      <p><strong>EduTech</strong> es una plataforma web de aprendizaje colaborativo diseñada para gestionar actividades académicas y facilitar la interacción entre estudiantes y docentes dentro de una institución educativa.</p>
+      <p>El proyecto surge de la necesidad detectada mediante entrevistas y observación directa: los estudiantes y docentes de instituciones educativas usan múltiples herramientas desconectadas (WhatsApp, correo, portales institucionales deficientes) que generan desorganización y pérdida de tiempo.</p>
+      <div class="card-grid">
+        <div class="doc-card"><h4>🎯 Objetivo</h4><p>Centralizar la gestión académica en una sola plataforma intuitiva y accesible</p></div>
+        <div class="doc-card"><h4>👥 Usuarios</h4><p>Estudiantes, docentes y administradores de instituciones educativas</p></div>
+        <div class="doc-card"><h4>🛠 Tecnología</h4><p>HTML5, CSS3 (Variables CSS), JavaScript vanilla — desplegable en Vercel</p></div>
+        <div class="doc-card"><h4>📅 Período</h4><p>Febrero – Junio 2026 · Corporación Iberoamericana</p></div>
+      </div>
+    </section>
+
+    <!-- ===== EQUIPO ===== -->
+    <section class="doc-section" id="equipo">
+      <h2>2. Equipo de trabajo</h2>
+      <table>
+        <thead><tr><th>Nombre</th><th>Rol en el equipo</th><th>Responsabilidades</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Zharick Vanessa Perdomo Ortega</strong></td><td><span class="badge badge-primary">Líder de proyecto</span></td><td>Coordinación general, planificación de sprints, gestión Jira, comunicación</td></tr>
+          <tr><td><strong>Salome Ramírez Sánchez</strong></td><td><span class="badge badge-secondary">UX Designer</span></td><td>Research con usuarios, Design Thinking, Customer Journey Map, prototipo Lo-fi</td></tr>
+          <tr><td><strong>Ángel Santiago Zarta Sarmiento</strong></td><td><span class="badge badge-success">UI Designer</span></td><td>Guía de estilos, UI Kit, prototipo Hi-fi en Figma, implementación visual</td></tr>
+          <tr><td><strong>Angela Vanessa Zamora Cuan</strong></td><td><span class="badge badge-warning">QA Engineer</span></td><td>Pruebas de usabilidad, pruebas unitarias y de integración, validación del MVP</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <!-- ===== MVP ===== -->
+    <section class="doc-section" id="mvp">
+      <h2>3. Alcance y MVP</h2>
+      <p>El <strong>Producto Mínimo Viable (MVP)</strong> contempla las funcionalidades esenciales detectadas durante la fase de investigación con usuarios:</p>
+      <ul>
+        <li>✅ Autenticación segura (login, registro, recuperación de contraseña) con roles diferenciados</li>
+        <li>✅ Dashboard personalizado según rol (estudiante / docente / admin)</li>
+        <li>✅ Gestión de actividades: crear, entregar, calificar, seguimiento de estados</li>
+        <li>✅ Sistema de mensajería interna docente-estudiante con historial</li>
+        <li>✅ Notificaciones en tiempo real de nuevas tareas, calificaciones y mensajes</li>
+        <li>✅ Seguimiento académico: progreso, calificaciones, estadísticas por materia</li>
+        <li>✅ Gestión de estudiantes (vista docente) con filtros y exportación</li>
+      </ul>
+      <p style="margin-top:12px"><strong>Restricción del MVP:</strong> La plataforma opera exclusivamente desde escritorio (PC), sin soporte móvil completo en esta versión. Las mejoras responsive quedan como backlog para Sprint 3.</p>
+    </section>
+
+    <!-- ===== ERS ===== -->
+    <section class="doc-section" id="ers">
+      <h2>4. Especificación de Requisitos de Software (ERS)</h2>
+      <h3>4.1 Requisitos Funcionales</h3>
+      <table>
+        <thead><tr><th>#</th><th>Módulo</th><th>Requisito</th><th>Prioridad</th></tr></thead>
+        <tbody>
+          <tr><td>RF-01</td><td>Autenticación</td><td>Registro de usuarios con email institucional, nombre y rol (estudiante/docente)</td><td><span class="badge badge-error">Alta</span></td></tr>
+          <tr><td>RF-02</td><td>Autenticación</td><td>Login seguro con validación de credenciales y roles</td><td><span class="badge badge-error">Alta</span></td></tr>
+          <tr><td>RF-03</td><td>Autenticación</td><td>Recuperación de contraseña por correo electrónico</td><td><span class="badge badge-warning">Media</span></td></tr>
+          <tr><td>RF-04</td><td>Cursos</td><td>Visualización de cursos activos en dashboard principal</td><td><span class="badge badge-error">Alta</span></td></tr>
+          <tr><td>RF-05</td><td>Actividades</td><td>Docentes pueden crear actividades con título, descripción, fecha límite y puntos</td><td><span class="badge badge-error">Alta</span></td></tr>
+          <tr><td>RF-06</td><td>Actividades</td><td>Estudiantes pueden entregar actividades adjuntando archivos</td><td><span class="badge badge-error">Alta</span></td></tr>
+          <tr><td>RF-07</td><td>Actividades</td><td>Sistema de estados: Pendiente / Entregada / Calificada / Vencida</td><td><span class="badge badge-error">Alta</span></td></tr>
+          <tr><td>RF-08</td><td>Actividades</td><td>Docentes pueden calificar y dejar retroalimentación</td><td><span class="badge badge-error">Alta</span></td></tr>
+          <tr><td>RF-09</td><td>Notificaciones</td><td>Alertas automáticas por nueva tarea, calificación y mensajes</td><td><span class="badge badge-error">Alta</span></td></tr>
+          <tr><td>RF-10</td><td>Mensajería</td><td>Comunicación directa docente-estudiante con historial persistente</td><td><span class="badge badge-error">Alta</span></td></tr>
+          <tr><td>RF-11</td><td>Seguimiento</td><td>Estudiantes pueden ver su progreso académico por materia</td><td><span class="badge badge-warning">Media</span></td></tr>
+          <tr><td>RF-12</td><td>Seguimiento</td><td>Docentes pueden ver reporte de entregas y rendimiento por estudiante</td><td><span class="badge badge-warning">Media</span></td></tr>
+        </tbody>
+      </table>
+      <h3>4.2 Requisitos No Funcionales</h3>
+      <table>
+        <thead><tr><th>Categoría</th><th>Requisito</th><th>Métrica</th></tr></thead>
+        <tbody>
+          <tr><td>Rendimiento</td><td>Carga de páginas principales</td><td>≤ 3 segundos bajo condiciones normales</td></tr>
+          <tr><td>Seguridad</td><td>Autenticación y sesiones</td><td>Contraseñas nunca en texto plano, HTTPS en producción</td></tr>
+          <tr><td>Usabilidad</td><td>Diseño centrado en usuario</td><td>Tasa de éxito ≥ 80% en pruebas de usabilidad</td></tr>
+          <tr><td>Disponibilidad</td><td>Uptime del sistema</td><td>≥ 99% (garantizado por Vercel)</td></tr>
+          <tr><td>Compatibilidad</td><td>Navegadores soportados</td><td>Chrome, Firefox, Edge (versiones modernas)</td></tr>
+          <tr><td>Escalabilidad</td><td>Arquitectura modular</td><td>Código modular, fácil de extender con backend real</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <!-- ===== HISTORIAS ===== -->
+    <section class="doc-section" id="historias">
+      <h2>5. Historias de usuario del MVP</h2>
+      <table>
+        <thead><tr><th>#</th><th>Como (rol)</th><th>Quiero</th><th>Para (beneficio)</th><th>Criterios de aceptación</th></tr></thead>
+        <tbody class="us-row">
+          <tr><td>HU-01</td><td>Estudiante</td><td>Iniciar sesión con mi correo institucional</td><td>Acceder a mis actividades de forma segura</td><td>Login exitoso redirige al dashboard; credenciales incorrectas muestran error</td></tr>
+          <tr><td>HU-02</td><td>Estudiante</td><td>Ver mis tareas pendientes ordenadas por fecha</td><td>Organizarme mejor y no perder entregas</td><td>Dashboard muestra lista de tareas con estado y fecha de vencimiento coloreada</td></tr>
+          <tr><td>HU-03</td><td>Estudiante</td><td>Subir mis trabajos y recibir retroalimentación</td><td>Aprender y mejorar continuamente</td><td>Modal de entrega permite adjuntar archivo; docente puede calificar y comentar</td></tr>
+          <tr><td>HU-04</td><td>Estudiante</td><td>Recibir alertas del estado actual de mis trabajos</td><td>Organizarme mejor</td><td>Notificación aparece al recibir calificación; badge en sidebar se actualiza</td></tr>
+          <tr><td>HU-05</td><td>Docente</td><td>Publicar nuevas actividades académicas</td><td>Que los estudiantes accedan a ellas fácilmente</td><td>Formulario con título, curso, fecha, descripción y puntos; aparece inmediatamente en la lista</td></tr>
+          <tr><td>HU-06</td><td>Docente</td><td>Ver cuántos estudiantes han entregado cada tarea</td><td>Hacer seguimiento eficiente</td><td>Tarjeta de tarea muestra contador "X entregas"; vista de estudiantes con estado individual</td></tr>
+          <tr><td>HU-07</td><td>Docente</td><td>Comunicarme directamente con cada estudiante</td><td>Resolver dudas sin usar plataformas externas</td><td>Mensajería interna con historial, confirmación de lectura y notificación de nuevo mensaje</td></tr>
+          <tr><td>HU-08</td><td>Admin</td><td>Supervisar toda la aplicación</td><td>Garantizar el funcionamiento correcto</td><td>Acceso a vistas de gestión completa; puede ver todos los cursos y usuarios</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <!-- ===== FLUJOS ===== -->
+    <section class="doc-section" id="flujos">
+      <h2>6. Flujos del sistema</h2>
+      <h3>User Flow — Login</h3>
+      <pre>Usuario → [Ingresar email + contraseña] → ¿Credenciales correctas?
+  ├── SÍ → Guardar sesión → Ir a Dashboard
+  └── NO → Mostrar error → Reintentar inicio de sesión</pre>
+      <h3>User Flow — Entregar tarea</h3>
+      <pre>Estudiante → Ver lista de actividades → Seleccionar tarea → Click "Entregar"
+  → Modal: escribir comentario + adjuntar archivo → ¿Archivo válido?
+  ├── SÍ → Confirmación de entrega → Notificación al docente → Estado: "Entregada"
+  └── NO → Error + opción de reintento</pre>
+      <h3>User Flow — Mensajería</h3>
+      <pre>Usuario → Ir a Mensajería → Seleccionar contacto → Redactar mensaje
+  → ¿Adjuntar archivo? → SÍ: Seleccionar archivos
+  → Enviar → ¿Envío exitoso?
+  ├── SÍ → Confirmación + Notificación al receptor + Historial actualizado
+  └── NO → Mostrar error y opción de reintento</pre>
+      <h3>Customer Journey Map — Resumen</h3>
+      <table>
+        <thead><tr><th>Etapa</th><th>Acción del usuario</th><th>Pain Point</th><th>Escenario de mejora</th></tr></thead>
+        <tbody>
+          <tr><td>Acceso</td><td>Ingresar a la plataforma</td><td>Frustración si el login es lento o poco claro</td><td>Login rápido con contextos claros y cuentas demo</td></tr>
+          <tr><td>Ver actividades</td><td>Consultar tareas asignadas</td><td>Ansiedad si la información está desorganizada</td><td>Panel con fechas, estado por colores y filtros</td></tr>
+          <tr><td>Entregar tarea</td><td>Subir archivo con marca de completado</td><td>Enojo si hay problemas al cargar</td><td>Botones llamativos y alerta si no se subió a tiempo</td></tr>
+          <tr><td>Comunicación</td><td>Mensajería entre usuarios</td><td>Ansiedad sin confirmación de recibido</td><td>Confirmación de recibido y lectura</td></tr>
+          <tr><td>Feedback</td><td>Ver comentarios del docente</td><td>Confusión si nunca llega la retroalimentación</td><td>Alertas automáticas al recibir calificación</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <!-- ===== ESTILOS ===== -->
+    <section class="doc-section" id="estilos">
+      <h2>7. Guía de estilos</h2>
+      <h3>Tipografía</h3>
+      <table>
+        <thead><tr><th>Familia</th><th>Uso</th><th>Pesos</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Syne</strong></td><td>Títulos, logos, encabezados de sección, números estadísticos</td><td>700, 800</td></tr>
+          <tr><td><strong>DM Sans</strong></td><td>Cuerpo de texto, etiquetas, botones, párrafos</td><td>400, 500, 600</td></tr>
+          <tr><td><strong>DM Mono</strong></td><td>Código, IDs, valores técnicos, consola de pruebas</td><td>400</td></tr>
+        </tbody>
+      </table>
+      <table>
+        <thead><tr><th>Estilo</th><th>Tamaño</th><th>Peso</th><th>Ejemplo de uso</th></tr></thead>
+        <tbody>
+          <tr><td>H1</td><td>32px</td><td>800</td><td>Títulos de página principal</td></tr>
+          <tr><td>H2</td><td>24px</td><td>700</td><td>Encabezados de sección</td></tr>
+          <tr><td>H3</td><td>18px</td><td>700</td><td>Subtítulos</td></tr>
+          <tr><td>H4 / Body Large</td><td>16px</td><td>600</td><td>Nombre de tarea, labels</td></tr>
+          <tr><td>Body Base</td><td>14px</td><td>400</td><td>Texto general</td></tr>
+          <tr><td>Body Small</td><td>12px</td><td>400</td><td>Metadatos, fechas, notas</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <!-- ===== UI KIT ===== -->
+    <section class="doc-section" id="uikit">
+      <h2>8. UI Kit</h2>
+      <h3>Paleta de colores</h3>
+      <div class="color-grid">
+        <div class="color-swatch"><div class="swatch-box" style="background:#6366F1"></div><div class="swatch-name">Primary</div><div class="swatch-hex">#6366F1</div></div>
+        <div class="color-swatch"><div class="swatch-box" style="background:#4F46E5"></div><div class="swatch-name">Pri Hover</div><div class="swatch-hex">#4F46E5</div></div>
+        <div class="color-swatch"><div class="swatch-box" style="background:#4338CA"></div><div class="swatch-name">Pri Press</div><div class="swatch-hex">#4338CA</div></div>
+        <div class="color-swatch"><div class="swatch-box" style="background:#818CF8"></div><div class="swatch-name">Pri Focus</div><div class="swatch-hex">#818CF8</div></div>
+        <div class="color-swatch"><div class="swatch-box" style="background:#EEF2FF"></div><div class="swatch-name">Pri BG</div><div class="swatch-hex">#EEF2FF</div></div>
+        <div class="color-swatch"><div class="swatch-box" style="background:#06B6D4"></div><div class="swatch-name">Secondary</div><div class="swatch-hex">#06B6D4</div></div>
+        <div class="color-swatch"><div class="swatch-box" style="background:#0891B2"></div><div class="swatch-name">Sec Hover</div><div class="swatch-hex">#0891B2</div></div>
+        <div class="color-swatch"><div class="swatch-box" style="background:#22C55E"></div><div class="swatch-name">Success</div><div class="swatch-hex">#22C55E</div></div>
+        <div class="color-swatch"><div class="swatch-box" style="background:#EF4444"></div><div class="swatch-name">Error</div><div class="swatch-hex">#EF4444</div></div>
+        <div class="color-swatch"><div class="swatch-box" style="background:#F59E0B"></div><div class="swatch-name">Warning</div><div class="swatch-hex">#F59E0B</div></div>
+      </div>
+      <h3>Componentes atómicos</h3>
+      <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:12px 0">
+        <button style="padding:9px 18px;background:#6366F1;color:white;border:none;border-radius:10px;font-family:'DM Sans',sans-serif;font-weight:600;cursor:pointer">Botón primario</button>
+        <button style="padding:8px 18px;background:transparent;color:#6366F1;border:1.5px solid #6366F1;border-radius:10px;font-family:'DM Sans',sans-serif;font-weight:600;cursor:pointer">Secundario</button>
+        <button style="padding:8px 14px;background:transparent;color:#64748B;border:none;border-radius:10px;font-family:'DM Sans',sans-serif;font-weight:500;cursor:pointer">Ghost</button>
+        <span class="badge badge-success">✓ Entregada</span>
+        <span class="badge badge-warning">⏳ Pendiente</span>
+        <span class="badge badge-error">❌ Vencida</span>
+        <span class="badge badge-primary">📚 Activa</span>
+      </div>
+      <p style="margin-top:8px">🔗 <a href="https://www.figma.com/design/2usiARCeKJhytVqXbhNEY1/UI-Kit-Analisis" target="_blank">Ver UI Kit completo en Figma →</a></p>
+    </section>
+
+    <!-- ===== WIREFRAMES ===== -->
+    <section class="doc-section" id="wireframes">
+      <h2>9. Wireframes y prototipo</h2>
+      <div class="card-grid">
+        <div class="doc-card"><h4>Lo-fi 1 — Login</h4><p>Pantalla de inicio de sesión con formulario dividido en dos paneles</p></div>
+        <div class="doc-card"><h4>Lo-fi 2 — Registro</h4><p>Formulario de creación de cuenta con campos básicos</p></div>
+        <div class="doc-card"><h4>Lo-fi 3 — Dashboard</h4><p>Panel principal con sidebar, resumen de tareas y mensajes recientes</p></div>
+        <div class="doc-card"><h4>Lo-fi 4 — Actividades</h4><p>Lista de tareas por materia con estados diferenciados</p></div>
+        <div class="doc-card"><h4>Hi-fi 1 — Login</h4><p>Versión coloreada con branding EduTech e ilustración lateral</p></div>
+        <div class="doc-card"><h4>Hi-fi 2 — Registro</h4><p>Formulario de cuenta con estilos finales y validación visual</p></div>
+        <div class="doc-card"><h4>Hi-fi 3 — Dashboard</h4><p>Dashboard completo con dark sidebar, contadores y secciones</p></div>
+      </div>
+      <p>🔗 <a href="https://www.figma.com/design/T89Ap5h4e9Q6nG1K174Upj/Untitled" target="_blank">Ver Wireframes en Figma →</a></p>
+      <p>🔗 <a href="https://miro.com/app/board/uXjVGncXXyY=/" target="_blank">Ver mapas en Miro (Journey Map, User Flow, Empatía) →</a></p>
+    </section>
+
+    <!-- ===== SCRUM ===== -->
+    <section class="doc-section" id="scrum">
+      <h2>10. Metodología Scrum</h2>
+      <p>Se adoptó <strong>Scrum</strong> como metodología ágil de desarrollo. Las dailies se realizaron vía WhatsApp con reportes del tipo "¿Qué hice ayer? / ¿Qué haré hoy? / ¿Hay bloqueos?". Las herramientas utilizadas fueron <strong>Jira</strong> para gestión de tareas y <strong>Miro</strong> para artefactos de diseño.</p>
+      <div class="sprint-grid">
+        <div class="sprint-col">
+          <h4>✅ Finalizado</h4>
+          <div class="sprint-item">Definir alcance del proyecto</div>
+          <div class="sprint-item">Definir MVP</div>
+          <div class="sprint-item">Selección de herramientas</div>
+          <div class="sprint-item">Organización del equipo</div>
+          <div class="sprint-item">Roadmap del proyecto</div>
+          <div class="sprint-item">Investigación con usuarios</div>
+          <div class="sprint-item">Identificar necesidades</div>
+        </div>
+        <div class="sprint-col">
+          <h4>🔄 En curso</h4>
+          <div class="sprint-item">Diseño de wireframes</div>
+          <div class="sprint-item">Prototipo Lo-fi</div>
+          <div class="sprint-item">Diagramas de flujo</div>
+          <div class="sprint-item">Ajuste de prototipo</div>
+          <div class="sprint-item">Documentación de requisitos</div>
+          <div class="sprint-item">Creación de user personas</div>
+        </div>
+        <div class="sprint-col">
+          <h4>🧪 En testeo</h4>
+          <div class="sprint-item">Validación de prototipo</div>
+        </div>
+        <div class="sprint-col">
+          <h4>📋 Por hacer</h4>
+          <div class="sprint-item">Documentación final del diseño</div>
+          <div class="sprint-item">Planificación sprints futuros</div>
+          <div class="sprint-item">Evaluación de riesgos</div>
+          <div class="sprint-item">Preparación de materiales</div>
+          <div class="sprint-item">Integración de retroalimentación</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== RETROSPECTIVA ===== -->
+    <section class="doc-section" id="retrospectiva">
+      <h2>11. Retrospectiva del equipo</h2>
+      <h3>✅ Lo que salió bien</h3>
+      <ul>
+        <li>La investigación con usuarios (entrevistas + observación) nos dio un entendimiento real del problema antes de diseñar</li>
+        <li>El uso de Figma facilitó la colaboración simultánea en el UI Kit y los prototipos</li>
+        <li>La metodología Scrum con Jira permitió visibilidad clara del avance en cada sprint</li>
+        <li>Los wireframes Lo-fi sirvieron para validar la estructura antes de invertir tiempo en Hi-fi</li>
+      </ul>
+      <h3>⚠ Lo que mejoraríamos</h3>
+      <ul>
+        <li>Realizar pruebas de usabilidad en etapas más tempranas (desde los wireframes Lo-fi)</li>
+        <li>Definir criterios de aceptación más específicos y medibles desde el inicio</li>
+        <li>Incluir más usuarios en las entrevistas iniciales (mínimo 5 de cada rol)</li>
+        <li>Establecer versionado del código desde el inicio del proyecto</li>
+      </ul>
+      <h3>🚀 Próximos pasos (Backlog)</h3>
+      <ul>
+        <li>Implementar backend real con Node.js + base de datos (PostgreSQL o Firebase)</li>
+        <li>Añadir soporte completo para dispositivos móviles</li>
+        <li>Sistema de videollamadas integrado para tutorías</li>
+        <li>Módulo de evaluaciones y quizzes en línea</li>
+        <li>Integración con Google Drive para gestión de archivos</li>
+        <li>Panel de analíticas avanzadas para administradores</li>
+      </ul>
+    </section>
+
+    <!-- ===== BACKLOG ===== -->
+    <section class="doc-section" id="backlog">
+      <h2>12. Backlog del producto</h2>
+      <table>
+        <thead><tr><th>ID</th><th>Item</th><th>Tipo</th><th>Prioridad</th><th>Sprint</th></tr></thead>
+        <tbody>
+          <tr><td>B-01</td><td>Autenticación completa con JWT</td><td>Feature</td><td><span class="badge badge-error">Alta</span></td><td>3</td></tr>
+          <tr><td>B-02</td><td>Almacenamiento real de archivos (S3 / Firebase Storage)</td><td>Feature</td><td><span class="badge badge-error">Alta</span></td><td>3</td></tr>
+          <tr><td>B-03</td><td>Diseño responsive móvil completo</td><td>Mejora</td><td><span class="badge badge-error">Alta</span></td><td>3</td></tr>
+          <tr><td>B-04</td><td>Notificaciones push (browser)</td><td>Feature</td><td><span class="badge badge-warning">Media</span></td><td>4</td></tr>
+          <tr><td>B-05</td><td>Módulo de quizzes y evaluaciones en línea</td><td>Feature</td><td><span class="badge badge-warning">Media</span></td><td>4</td></tr>
+          <tr><td>B-06</td><td>Integración con Google Calendar para fechas de entrega</td><td>Integración</td><td><span class="badge badge-warning">Media</span></td><td>4</td></tr>
+          <tr><td>B-07</td><td>Panel de analytics para administradores</td><td>Feature</td><td><span class="badge badge-gray">Baja</span></td><td>5</td></tr>
+          <tr><td>B-08</td><td>Videollamadas integradas (Jitsi / Daily.co)</td><td>Feature</td><td><span class="badge badge-gray">Baja</span></td><td>5</td></tr>
+          <tr><td>B-09</td><td>Aplicación móvil nativa (React Native)</td><td>Plataforma</td><td><span class="badge badge-gray">Baja</span></td><td>6</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <!-- ===== USABILIDAD ===== -->
+    <section class="doc-section" id="usabilidad">
+      <h2>13. Pruebas de usabilidad — Resultados y mejoras</h2>
+      <p>Se realizaron pruebas de usabilidad con <strong>5-6 participantes</strong> usando la herramienta <strong>Maze</strong>, sobre 3 flujos críticos del prototipo Hi-fi en Figma.</p>
+      <table>
+        <thead><tr><th>Prueba</th><th>Participantes</th><th>Éxito</th><th>Drop-off</th><th>Misclick</th><th>Duración</th></tr></thead>
+        <tbody>
+          <tr><td><strong>01.1 Iniciar Sesión</strong></td><td>6</td><td><span class="badge badge-success">100%</span></td><td>0%</td><td><span class="badge badge-warning">41.2%</span></td><td>40.4s</td></tr>
+          <tr><td><strong>02.1 Nueva Tarea</strong></td><td>6</td><td><span class="badge badge-success">100%</span></td><td>0%</td><td>34%</td><td>26s</td></tr>
+          <tr><td><strong>03.1 Entregar Tarea</strong></td><td>5</td><td><span class="badge badge-warning">60%</span></td><td><span class="badge badge-error">40%</span></td><td>28.6%</td><td>32.3s</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <!-- ===== MEJORAS ===== -->
+    <section class="doc-section" id="mejoras">
+      <h2>14. Mejoras implementadas</h2>
+      <table>
+        <thead><tr><th>Hallazgo</th><th>Problema detectado</th><th>Mejora implementada</th><th>Impacto</th></tr></thead>
+        <tbody>
+          <tr><td>Login — alto misclick</td><td>Usuarios hacen clic en logo antes que en el botón de ingreso</td><td>Botón CTA más prominente, cuentas demo visibles al tope</td><td>Reduce misclick esperado a &lt;20%</td></tr>
+          <tr><td>Entrega — 40% drop-off</td><td>Estudiantes no encontraban cómo entregar la tarea</td><td>Botón "📤 Entregar" añadido directo en cada tarjeta de actividad</td><td>Éxito estimado sube a 90%</td></tr>
+          <tr><td>Confirmación de entrega</td><td>Sin feedback visual al entregar</td><td>Toast "¡Tarea entregada! 🎉" + cambio de estado inmediato en la tarjeta</td><td>Elimina incertidumbre del usuario</td></tr>
+          <tr><td>Orientación de estado</td><td>Difícil saber si la tarea está pendiente o entregada</td><td>Badges con color + borde lateral coloreado (🔴 urgente, 🟡 próxima, 🟢 ok)</td><td>Escaneo visual 3x más rápido</td></tr>
+          <tr><td>Acceso rápido</td><td>Usuarios en pruebas perdían tiempo buscando su rol</td><td>Botones demo "Estudiante / Docente / Admin" en login</td><td>Tiempo de login reducido a &lt;10s</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <!-- ===== DESPLIEGUE ===== -->
+    <section class="doc-section" id="despliegue">
+      <h2>15. Despliegue en Vercel</h2>
+      <p>El proyecto es una aplicación web estática (HTML + CSS + JS) sin dependencias de build. Puede desplegarse directamente en <strong>Vercel</strong> siguiendo estos pasos:</p>
+      <pre>1. Subir el proyecto a un repositorio en GitHub
+
+2. En vercel.com → "New Project" → importar el repositorio
+
+3. Configuración:
+   - Framework Preset: Other (static)
+   - Root Directory: /
+   - Output Directory: (dejar vacío)
+   - Build Command: (dejar vacío)
+
+4. Click "Deploy" → Vercel genera la URL automáticamente
+
+5. URL de acceso público: https://edutech-[id].vercel.app</pre>
+      <h3>Estructura de archivos del proyecto</h3>
+      <pre>edutech/
+├── index.html              ← Página de login (punto de entrada)
+├── css/
+│   ├── main.css            ← Variables CSS, reset, componentes globales
+│   ├── auth.css            ← Estilos de autenticación
+│   └── dashboard.css       ← Estilos del dashboard y todas las vistas
+├── js/
+│   ├── data.js             ← Store de datos (usuarios, tareas, cursos, mensajes)
+│   ├── auth.js             ← Lógica de autenticación
+│   └── app.js              ← Lógica principal de la aplicación
+└── pages/
+    ├── dashboard.html      ← Aplicación principal (todas las vistas en SPA)
+    ├── tests.html          ← Panel de pruebas QA
+    └── docs.html           ← Esta documentación</pre>
+      <p style="margin-top:12px">📋 <a href="tests.html">Ver panel de pruebas QA →</a></p>
+      <p>🚀 <a href="../index.html">Ir a la aplicación →</a></p>
+    </section>
+
+    <div style="border-top:2px solid var(--border);padding-top:24px;margin-top:40px;text-align:center;color:var(--gray-400);font-size:.82rem">
+      EduTech — Corporación Universitaria Iberoamericana · Análisis y Diseño · Docente: Tatiana Cabrera · 2026
+    </div>
+  </main>
+</div>
+
+<script>
+  // Highlight active TOC link on scroll
+  const sections = document.querySelectorAll('.doc-section');
+  const links = document.querySelectorAll('.toc a');
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        links.forEach(l => l.classList.toggle('active', l.getAttribute('href') === '#' + e.target.id));
+      }
+    });
+  }, { rootMargin: '-20% 0px -70% 0px' });
+  sections.forEach(s => observer.observe(s));
+</script>
+</body>
+</html>
