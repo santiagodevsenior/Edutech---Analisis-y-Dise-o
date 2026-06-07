@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>EduTech — Estudiantes</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600;1,400&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../css/main.css" />
+  <link rel="stylesheet" href="../css/dashboard.css" />
+</head>
+<body>
+  <!--
+    MÓDULO: Gestión de estudiantes (vista docente)
+    Lógica de renderizado: js/app.js → renderStudents().
+    Visible solo para rol "docente" o "admin".
+  -->
+  <div id="page-students" class="page-view active">
+    <div style="margin-bottom:20px">
+      <h2 style="font-size:1.4rem;margin-bottom:4px">Gestión de estudiantes</h2>
+      <p style="color:var(--text-muted);font-size:.87rem">Seguimiento y rendimiento de tus estudiantes</p>
+    </div>
+    <!-- Contenido inyectado por renderStudents() -->
+    <div id="studentsContent"></div>
+  </div>
+</body>
+</html>

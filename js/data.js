@@ -1,6 +1,3 @@
-/* ============================================================
-   EduTech — App Data Store
-============================================================ */
 
 window.EduTechData = {
 
@@ -84,12 +81,12 @@ window.EduTechData = {
 
   // ===== Students (for teacher view) =====
   students: [
-    { id:'u1', name:'Laura Gómez',     email:'laura@ibero.edu.co',  avatar:'LG', avg:4.2, delivered:5, pending:1, courses:['c1','c2'] },
-    { id:'s2', name:'Miguel Torres',   email:'miguel@ibero.edu.co', avatar:'MT', avg:3.8, delivered:4, pending:2, courses:['c1','c2'] },
-    { id:'s3', name:'Sofía Ruiz',      email:'sofia@ibero.edu.co',  avatar:'SR', avg:4.7, delivered:6, pending:0, courses:['c1','c2'] },
-    { id:'s4', name:'Andrés Pérez',    email:'andres@ibero.edu.co', avatar:'AP', avg:3.5, delivered:3, pending:3, courses:['c1'] },
-    { id:'s5', name:'Valentina Luna',  email:'vale@ibero.edu.co',   avatar:'VL', avg:4.9, delivered:6, pending:0, courses:['c2'] },
-    { id:'s6', name:'Diego Morales',   email:'diego@ibero.edu.co',  avatar:'DM', avg:4.1, delivered:5, pending:1, courses:['c1','c2'] },
+    { id:'u1', name:'Laura Gómez',     email:'laura@edutech.edu.co',  avatar:'LG', avg:4.2, delivered:5, pending:1, courses:['c1','c2'] },
+    { id:'s2', name:'Miguel Torres',   email:'miguel@edutech.edu.co', avatar:'MT', avg:3.8, delivered:4, pending:2, courses:['c1','c2'] },
+    { id:'s3', name:'Sofía Ruiz',      email:'sofia@edutech.edu.co',  avatar:'SR', avg:4.7, delivered:6, pending:0, courses:['c1','c2'] },
+    { id:'s4', name:'Andrés Pérez',    email:'andres@edutech.edu.co', avatar:'AP', avg:3.5, delivered:3, pending:3, courses:['c1'] },
+    { id:'s5', name:'Valentina Luna',  email:'vale@edutech.edu.co',   avatar:'VL', avg:4.9, delivered:6, pending:0, courses:['c2'] },
+    { id:'s6', name:'Diego Morales',   email:'diego@edutech.edu.co',  avatar:'DM', avg:4.1, delivered:5, pending:1, courses:['c1','c2'] },
   ],
 };
 

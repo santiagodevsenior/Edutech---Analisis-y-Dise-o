@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>EduTech — Mensajería</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600;1,400&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../css/main.css" />
+  <link rel="stylesheet" href="../css/dashboard.css" />
+</head>
+<body>
+  <!--
+    MÓDULO: Mensajería interna
+    Lógica de renderizado: js/app.js → renderMessages(),
+    openConversation(), sendMessage().
+  -->
+  <div id="page-messages" class="page-view active">
+    <div class="msg-layout">
+
+      <!-- Lista de conversaciones -->
+      <div class="msg-sidebar">
+        <div class="msg-sidebar-header">
+          <h3>Conversaciones</h3>
+          <div class="msg-search">
+            <span>🔍</span>
+            <input type="text" placeholder="Buscar conversaciones..." />
+          </div>
+          <button class="btn-primary sm" onclick="showToast('Nueva conversación','')">+ Nueva</button>
+        </div>
+        <div class="conversation-list" id="convList"></div>
+      </div>
+
+      <!-- Área de chat activo -->
+      <div class="chat-area">
+        <div class="chat-header" id="chatHeader">
+          <div style="color:var(--text-muted);font-size:.9rem">Selecciona una conversación</div>
+        </div>
+        <div class="chat-messages" id="chatMessages"></div>
+        <div class="chat-composer">
+          <div class="attach-btn" onclick="showToast('Adjuntar archivo','')">📎</div>
+          <div class="chat-input-wrap">
+            <textarea id="msgInput" placeholder="Escribe un mensaje..." rows="1"
+              onkeydown="if(event.key==='Enter'&&!event.shiftKey){event.preventDefault();sendMessage()}"
+              oninput="this.style.height='auto';this.style.height=this.scrollHeight+'px'"></textarea>
+          </div>
+          <button class="send-btn" onclick="sendMessage()">➤</button>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</body>
+</html>

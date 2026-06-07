@@ -134,7 +134,6 @@
     </div>
 
     <div class="topbar-actions">
-      <!-- Notifications -->
       <div style="position:relative">
         <button class="icon-btn" onclick="toggleNotifications()" title="Notificaciones">
           🔔
@@ -149,7 +148,7 @@
   <!-- ===== MAIN CONTENT ===== -->
   <main class="main-content">
 
-    <!-- ===== DASHBOARD PAGE ===== -->
+    <!-- ===== DASHBOARD ===== -->
     <div id="page-dashboard" class="page-view">
       <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:24px">
         <div>
@@ -158,11 +157,7 @@
         </div>
         <div style="display:flex;gap:10px" id="dashActions"></div>
       </div>
-
-      <!-- Stats -->
       <div class="stat-grid" id="dashStats"></div>
-
-      <!-- Grid -->
       <div class="dashboard-grid">
         <div>
           <div class="section-header">
@@ -181,16 +176,14 @@
       </div>
     </div>
 
-    <!-- ===== TASKS PAGE ===== -->
+    <!-- ===== ACTIVIDADES ===== -->
     <div id="page-tasks" class="page-view">
       <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:20px">
         <div>
           <h2 style="font-size:1.4rem;margin-bottom:4px">Actividades académicas</h2>
           <p style="color:var(--text-muted);font-size:.87rem">Gestiona y realiza seguimiento de todas las actividades</p>
         </div>
-        <div id="tasksHeaderActions">
-          <!-- Docente button injected by JS -->
-        </div>
+        <div id="tasksHeaderActions"></div>
       </div>
       <div class="tasks-toolbar">
         <div class="filter-tabs">
@@ -204,10 +197,9 @@
       <div class="tasks-grid" id="tasksGrid"></div>
     </div>
 
-    <!-- ===== MESSAGES PAGE ===== -->
+    <!-- ===== MENSAJERÍA ===== -->
     <div id="page-messages" class="page-view">
       <div class="msg-layout">
-        <!-- Sidebar -->
         <div class="msg-sidebar">
           <div class="msg-sidebar-header">
             <h3>Conversaciones</h3>
@@ -219,7 +211,6 @@
           </div>
           <div class="conversation-list" id="convList"></div>
         </div>
-        <!-- Chat -->
         <div class="chat-area">
           <div class="chat-header" id="chatHeader">
             <div style="color:var(--text-muted);font-size:.9rem">Selecciona una conversación</div>
@@ -238,7 +229,7 @@
       </div>
     </div>
 
-    <!-- ===== GRADES PAGE ===== -->
+    <!-- ===== CALIFICACIONES ===== -->
     <div id="page-grades" class="page-view">
       <div style="margin-bottom:20px">
         <h2 style="font-size:1.4rem;margin-bottom:4px">Calificaciones</h2>
@@ -247,7 +238,7 @@
       <div id="gradesContent"></div>
     </div>
 
-    <!-- ===== STUDENTS PAGE ===== -->
+    <!-- ===== ESTUDIANTES ===== -->
     <div id="page-students" class="page-view">
       <div style="margin-bottom:20px">
         <h2 style="font-size:1.4rem;margin-bottom:4px">Gestión de estudiantes</h2>
@@ -256,7 +247,7 @@
       <div id="studentsContent"></div>
     </div>
 
-    <!-- ===== COURSES PAGE ===== -->
+    <!-- ===== CURSOS ===== -->
     <div id="page-courses" class="page-view">
       <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:20px">
         <div>
@@ -268,12 +259,12 @@
       <div id="coursesContent"></div>
     </div>
 
-    <!-- ===== PROFILE PAGE ===== -->
+    <!-- ===== PERFIL ===== -->
     <div id="page-profile" class="page-view">
       <div id="profileContent"></div>
     </div>
 
-    <!-- ===== SETTINGS PAGE ===== -->
+    <!-- ===== CONFIGURACIÓN ===== -->
     <div id="page-settings" class="page-view">
       <div style="margin-bottom:20px">
         <h2 style="font-size:1.4rem;margin-bottom:4px">Configuración</h2>
@@ -285,9 +276,9 @@
   </main>
 </div>
 
-<!-- ===== MODALS ===== -->
+<!-- ===== MODALES ===== -->
 
-<!-- Task detail modal -->
+<!-- Modal: Detalle de tarea -->
 <div class="modal-overlay" id="taskModal" onclick="if(event.target===this)closeModal('taskModal')">
   <div class="modal">
     <div class="modal-header">
@@ -302,7 +293,7 @@
   </div>
 </div>
 
-<!-- Submit modal -->
+<!-- Modal: Entregar tarea -->
 <div class="modal-overlay" id="submitModal" onclick="if(event.target===this)closeModal('submitModal')">
   <div class="modal">
     <div class="modal-header">
@@ -317,7 +308,7 @@
   </div>
 </div>
 
-<!-- New task modal (docente) -->
+<!-- Modal: Nueva tarea (docente) -->
 <div class="modal-overlay" id="newTaskModal" onclick="if(event.target===this)closeModal('newTaskModal')">
   <div class="modal">
     <div class="modal-header">
@@ -355,60 +346,13 @@
 <!-- Toast container -->
 <div class="toast-container"></div>
 
-<!-- Click outside to close dropdowns -->
+<!-- Backdrop para cerrar dropdowns -->
 <div id="backdropClose" onclick="closeAllDropdowns()" style="position:fixed;inset:0;z-index:150;display:none"></div>
 
+<!-- ===== SCRIPTS — orden de carga ===== -->
 <script src="../js/data.js"></script>
 <script src="../js/app.js"></script>
-<script>
-  // Post-init: role-based actions & welcome
-  document.addEventListener('DOMContentLoaded', () => {
-    setTimeout(() => {
-      if (!currentUser) return;
-      const hour = new Date().getHours();
-      const greeting = hour < 12 ? 'Buenos días' : hour < 18 ? 'Buenas tardes' : 'Buenas noches';
-      const welcome = document.getElementById('dashWelcome');
-      if (welcome) welcome.textContent = `${greeting}, ${currentUser.name.split(' ')[0]} 👋`;
+<script src="../js/dashboard-init.js"></script>
 
-      // Docente: add "Nueva tarea" button on dashboard & tasks
-      const dashActions = document.getElementById('dashActions');
-      const tasksHeaderActions = document.getElementById('tasksHeaderActions');
-      if (currentUser.role === 'docente' || currentUser.role === 'admin') {
-        if (dashActions) dashActions.innerHTML = `<button class="btn-primary sm" onclick="openNewTaskModal()">+ Nueva actividad</button>`;
-        if (tasksHeaderActions) tasksHeaderActions.innerHTML = `<button class="btn-primary sm" onclick="openNewTaskModal()">+ Nueva actividad</button>`;
-      }
-
-      // Update header avatar
-      const headerAvatar = document.getElementById('headerAvatar');
-      if (headerAvatar) {
-        headerAvatar.innerHTML = `<div class="user-avatar ${currentUser.avatarColor}" style="width:32px;height:32px;font-size:.75rem;cursor:pointer">${currentUser.avatar}</div>`;
-      }
-
-      updateNavBadges();
-    }, 50);
-  });
-
-  function handleSearch(query) {
-    if (!query) return;
-    const tasks = EduTechData.tasks.filter(t =>
-      t.title.toLowerCase().includes(query.toLowerCase()) ||
-      t.courseCode.toLowerCase().includes(query.toLowerCase())
-    );
-    if (tasks.length > 0) {
-      navigate('tasks');
-      setTimeout(() => {
-        document.getElementById('tasksGrid').innerHTML = tasks.map(t => {
-          const c = EduTechData.courses.find(c => c.id === t.course);
-          return `<div class="task-card" onclick="openTaskDetail(event,'${t.id}')">
-            <div class="task-card-course">${c?.icon} ${t.courseCode}</div>
-            <div class="task-card-title">${t.title}</div>
-            <div class="task-card-desc">${t.desc.substring(0,80)}...</div>
-            <div class="task-card-footer"><span>📅 ${formatDate(t.due)}</span>${badgeStatus(t.status)}</div>
-          </div>`;
-        }).join('');
-      }, 100);
-    }
-  }
-</script>
 </body>
 </html>

@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>EduTech — Cursos</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600;1,400&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../css/main.css" />
+  <link rel="stylesheet" href="../css/dashboard.css" />
+</head>
+<body>
+  <!--
+    MÓDULO: Mis Cursos
+    Lógica de renderizado: js/app.js → renderCourses().
+  -->
+  <div id="page-courses" class="page-view active">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:20px">
+      <div>
+        <h2 style="font-size:1.4rem;margin-bottom:4px">Mis cursos</h2>
+        <p style="color:var(--text-muted);font-size:.87rem">Todos los cursos en los que participas</p>
+      </div>
+      <button class="btn-primary sm" onclick="showToast('Crear nuevo curso','')">+ Nuevo curso</button>
+    </div>
+    <!-- Contenido inyectado por renderCourses() -->
+    <div id="coursesContent"></div>
+  </div>
+</body>
+</html>

@@ -1,6 +1,4 @@
-/* ============================================================
-   EduTech — Main Application Logic
-============================================================ */
+
 
 let currentUser = null;
 let currentPage = 'dashboard';

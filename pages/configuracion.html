@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>EduTech — Configuración</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600;1,400&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../css/main.css" />
+  <link rel="stylesheet" href="../css/dashboard.css" />
+</head>
+<body>
+  <!--
+    MÓDULO: Configuración
+    Lógica de renderizado: js/app.js → renderSettings(), toggleSwitch().
+  -->
+  <div id="page-settings" class="page-view active">
+    <div style="margin-bottom:20px">
+      <h2 style="font-size:1.4rem;margin-bottom:4px">Configuración</h2>
+      <p style="color:var(--text-muted);font-size:.87rem">Personaliza tu experiencia en EduTech</p>
+    </div>
+    <!-- Contenido inyectado por renderSettings() -->
+    <div id="settingsContent"></div>
+  </div>
+</body>
+</html>

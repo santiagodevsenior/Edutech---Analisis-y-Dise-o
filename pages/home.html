@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>EduTech — Inicio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600;1,400&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../css/main.css" />
+  <link rel="stylesheet" href="../css/dashboard.css" />
+</head>
+<body>
+  <!--
+    MÓDULO: Inicio / Dashboard Overview
+    Este archivo es la vista de inicio. La lógica de renderizado
+    está en js/app.js → renderDashboard().
+    El shell completo (sidebar + topbar) vive en dashboard.html,
+    que carga este módulo vía navigate('dashboard').
+  -->
+  <div id="page-dashboard" class="page-view active">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:24px">
+      <div>
+        <h1 id="dashWelcome" style="font-size:1.6rem;margin-bottom:4px">Buen día 👋</h1>
+        <p style="color:var(--text-muted);font-size:.9rem">Aquí tienes un resumen de tu actividad académica</p>
+      </div>
+      <div style="display:flex;gap:10px" id="dashActions"></div>
+    </div>
+
+    <!-- Tarjetas de estadísticas -->
+    <div class="stat-grid" id="dashStats"></div>
+
+    <!-- Grilla: tareas próximas + mensajes recientes -->
+    <div class="dashboard-grid">
+      <div>
+        <div class="section-header">
+          <span class="section-title">📋 Actividades próximas</span>
+          <button class="btn-ghost sm" onclick="navigate('tasks')">Ver todas →</button>
+        </div>
+        <div class="task-list" id="dashTasks"></div>
+      </div>
+      <div>
+        <div class="section-header">
+          <span class="section-title">💬 Mensajes recientes</span>
+          <button class="btn-ghost sm" onclick="navigate('messages')">Ver todos →</button>
+        </div>
+        <div id="dashMessages"></div>
+      </div>
+    </div>
+  </div>
+</body>
+</html>
