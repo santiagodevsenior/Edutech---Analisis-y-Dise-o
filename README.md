@@ -5,7 +5,7 @@ Docente: Tatiana Cabrera
 
 ---
 
-## 👥 Equipo
+## Equipo
 
 | Nombre | Rol |
 |--------|-----|
@@ -16,17 +16,17 @@ Docente: Tatiana Cabrera
 
 
 
-## 🔑 Cuentas de prueba
+##  Cuentas de prueba
 
 | Rol | Email | Contraseña |
 |-----|-------|------------|
-| Estudiante | `estudiante@ibero.edu.co` | `estudiante123` |
-| Docente | `docente@ibero.edu.co` | `docente123` |
-| Admin | `admin@ibero.edu.co` | `admin123` |
+| Estudiante | `estudiante@edutech.edu.co` | `estudiante123` |
+| Docente | `docente@edutech.edu.co` | `docente123` |
+| Admin | `admin@edutech.edu.co` | `admin123` |
 
----
 
-## 📂 Estructura del proyecto
+
+##  Estructura del proyecto
 
 ```
 edutech/
@@ -47,7 +47,7 @@ edutech/
 
 ---
 
-## ✅ Funcionalidades MVP
+## Funcionalidades MVP
 
 - **Autenticación:** Login, registro, recuperación de contraseña, roles diferenciados
 - **Dashboard:** Estadísticas en tiempo real según rol, tareas próximas, mensajes recientes
@@ -62,7 +62,7 @@ edutech/
 
 ---
 
-## 🧪 Pruebas
+##  Pruebas
 
 Abre `/pages/tests.html` para ejecutar:
 - **12 pruebas unitarias** (auth, utils, data, UI)
@@ -71,7 +71,7 @@ Abre `/pages/tests.html` para ejecutar:
 
 ---
 
-## 🎨 Diseño
+##  Diseño
 
 - **UI Kit en Figma:** https://www.figma.com/design/2usiARCeKJhytVqXbhNEY1/UI-Kit-Analisis
 - **Wireframes en Figma:** https://www.figma.com/design/T89Ap5h4e9Q6nG1K174Upj/Untitled
@@ -80,7 +80,7 @@ Abre `/pages/tests.html` para ejecutar:
 
 ---
 
-## 📊 Resultados de usabilidad (Maze)
+## Resultados de usabilidad (Maze)
 
 | Flujo | Éxito | Drop-off | Misclick |
 |-------|-------|----------|----------|
